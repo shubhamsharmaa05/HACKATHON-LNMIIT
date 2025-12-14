@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task - AIChain</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Press Start 2P', cursive;
+            background: #87CEEB;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .minecraft-bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background-image: repeating-linear-gradient(0deg, #76c776 0px, #76c776 16px, #5cb85c 16px, #5cb85c 32px);
+            animation: scroll 20s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes scroll {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 320px; }
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+        .header {
+            text-align: center;
+            padding: 25px;
+            background: rgba(139, 69, 19, 0.95);
+            border: 4px solid #000;
+            box-shadow: 8px 8px 0 rgba(0,0,0,0.5);
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: #FFD700;
+            text-shadow: 4px 4px 0 #000;
+            margin-bottom: 10px;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 10px 20px;
+            background: #4169E1;
+            border: 3px solid #000;
+            color: white;
+            font-size: 0.6rem;
+            cursor: pointer;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.5);
+            text-shadow: 2px 2px 0 #000;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: #5B7FE5;
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+        }
+
+        .task-title {
+            color: #FFD700;
+            font-size: 1.2rem;
+            text-shadow: 3px 3px 0 #000;
+            margin: 15px 0;
+        }
+
+        .level-indicator {
+            display: inline-block;
+            padding: 8px 15px;
+            background: #228B22;
+            border: 3px solid #000;
+            color: white;
+            font-size: 0.65rem;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.5);
+            text-shadow: 2px 2px 0 #000;
+        }
+
+        .task-container {
+            background: rgba(139, 69, 19, 0.95);
+            border: 4px solid #000;
+            box-shadow: 8px 8px 0 rgba(0,0,0,0.5);
+            padding: 30px;
+        }
+
+        .progress-section {
+            background: rgba(0,0,0,0.3);
+            border: 3px solid #000;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .progress-label {
+            color: #FFD700;
+            font-size: 0.65rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0 #000;
+        }
+
+        .progress-bar {
+            height: 30px;
+            background: #333;
+            border: 3px solid #000;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #00FF00;
+            border-right: 3px solid #000;
+            transition: width 0.5s ease;
+            background-image: linear-gradient(45deg, rgba(0,0,0,0.2) 25%, transparent 25%, transparent 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2) 75%, transparent 75%, transparent);
+            background-size: 20px 20px;
+            animation: progressMove 1s linear infinite;
+        }
+
+        @keyframes progressMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 20px 20px; }
+        }
+
+        .question-box {
+            background: rgba(0,0,0,0.5);
+            border: 3px solid #FFD700;
+            padding: 25px;
+            margin-bottom: 25px;
+            min-height: 250px;
+        }
+
+        .question-text {
+            color: white;
+            font-size: 0.7rem;
+            line-height: 2.2;
+            text-shadow: 2px 2px 0 #000;
+            margin-bottom: 25px;
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            border: 2px solid rgba(255,215,0,0.3);
+            border-radius: 5px;
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        .option-btn {
+            padding: 18px;
+            background: #4169E1;
+            border: 3px solid #000;
+            color: white;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.58rem;
+            cursor: pointer;
+            transition: all 0.1s;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.5);
+            text-shadow: 2px 2px 0 #000;
+            text-align: left;
+            line-height: 1.8;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: #5B7FE5;
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+        }
+
+        .option-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .option-btn.correct {
+            background: #228B22;
+            border-color: #00FF00;
+        }
+
+        .option-btn.wrong {
+            background: #DC143C;
+            border-color: #FF0000;
+        }
+
+        .feedback-box {
+            background: rgba(0,0,0,0.5);
+            border: 3px solid #00FF00;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .feedback-box.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feedback-text {
+            color: #00FF00;
+            font-size: 0.65rem;
+            line-height: 2;
+            text-shadow: 2px 2px 0 #000;
+            margin-bottom: 15px;
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 5px;
+        }
+
+        .next-btn {
+            width: 100%;
+            padding: 15px;
+            background: #FFD700;
+            border: 3px solid #000;
+            color: #000;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.7rem;
+            cursor: pointer;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.5);
+            font-weight: bold;
+        }
+
+        .next-btn:hover {
+            background: #FFA500;
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+        }
+
+        .completion-screen {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .completion-screen.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .completion-title {
+            color: #FFD700;
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            text-shadow: 4px 4px 0 #000;
+        }
+
+        .rewards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .reward-box {
+            background: rgba(0,0,0,0.5);
+            border: 3px solid #00FF00;
+            padding: 20px;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.5);
+            animation: popIn 0.5s ease;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            60% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .reward-trait {
+            color: #FFD700;
+            font-size: 0.65rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0 #000;
+        }
+
+        .reward-value {
+            color: #00FF00;
+            font-size: 1.3rem;
+            text-shadow: 2px 2px 0 #000;
+        }
+
+        .home-btn {
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 15px;
+            background: #228B22;
+            border: 3px solid #000;
+            color: white;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.7rem;
+            cursor: pointer;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.5);
+            text-shadow: 2px 2px 0 #000;
+            display: block;
+        }
+
+        .home-btn:hover {
+            background: #2FAA2F;
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+        }
+
+        .loading {
+            text-align: center;
+            color: white;
+            font-size: 0.7rem;
+            padding: 30px;
+            text-shadow: 2px 2px 0 #000;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 1.3rem; }
+            .task-title { font-size: 0.9rem; }
+            .question-text { font-size: 0.62rem; }
+            .option-btn { font-size: 0.52rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="minecraft-bg"></div>
+
+    <div class="container">
+        <div class="header">
+            <a href="home.html" class="back-btn">⬅️ HOME</a>
+            <h1>⛏️ AICHAIN</h1>
+            <div id="taskName" class="task-title">Loading...</div>
+            <div class="level-indicator">
+                ⭐ TASK <span id="currentLevel">1</span> | ✅ PROGRESS: <span id="taskProgress">0/5</span>
+            </div>
+        </div>
+
+        <div class="task-container">
+            <div class="progress-section">
+                <div class="progress-label">📊 TASK PROGRESS</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div id="questionSection">
+                <div class="question-box">
+                    <div class="question-text" id="questionText">
+                        <div class="loading">⏳ Generating questions with AI...</div>
+                    </div>
+                    <div class="options-grid" id="optionsContainer"></div>
+                </div>
+
+                <div class="feedback-box" id="feedbackBox">
+                    <div class="feedback-text" id="feedbackText"></div>
+                    <button class="next-btn" onclick="nextQuestion()">➡️ NEXT QUESTION</button>
+                </div>
+            </div>
+
+            <div class="completion-screen" id="completionScreen">
+                <div class="completion-title">🎉 TASK COMPLETED! 🎉</div>
+                <div class="rewards-grid" id="rewardsGrid"></div>
+                <button class="home-btn" onclick="returnHome()">🏠 RETURN TO HOME</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3001/api';
+        let currentUser = null;
+        let currentTask = null;
+        let taskQuestions = [];
+        let currentQuestionIndex = 0;
+        let correctAnswers = 0;
+
+        // Load task data
+        async function loadTaskData() {
+            try {
+                const userData = localStorage.getItem('currentUser');
+                const taskData = localStorage.getItem('currentTask');
+                
+                if (!userData || !taskData) {
+                    alert('❌ No task data found!');
+                    window.location.href = 'home.html';
+                    return;
+                }
+
+                currentUser = JSON.parse(userData);
+                currentTask = JSON.parse(taskData);
+
+                document.getElementById('taskName').textContent = currentTask.name;
+                document.getElementById('currentLevel').textContent = currentTask.id;
+
+                console.log('✅ Task loaded:', currentTask);
+                await generateQuestions();
+                
+            } catch (error) {
+                console.error('❌ Load error:', error);
+                alert('Error loading task');
+                window.location.href = 'home.html';
+            }
+        }
+
+        // Generate questions with AI
+        async function generateQuestions() {
+            try {
+                const taskType = currentTask.name.replace(/[^\w\s]/g, '').trim();
+                
+                console.log('🤖 Generating questions for:', taskType);
+                
+                const response = await fetch(`${API_URL}/generate-questions`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        taskName: taskType,
+                        taskEmoji: currentTask.emoji || '💭'
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.success && data.questions && data.questions.length > 0) {
+                    taskQuestions = data.questions;
+                    console.log('✅ AI generated', taskQuestions.length, 'questions');
+                } else {
+                    console.log('⚠️ Using fallback questions');
+                    taskQuestions = getFallbackQuestions(taskType);
+                }
+                
+                displayQuestion();
+                
+            } catch (error) {
+                console.error('❌ Generation error:', error);
+                console.log('⚠️ Using fallback questions');
+                taskQuestions = getFallbackQuestions(currentTask.name);
+                displayQuestion();
+            }
+        }
+
+        // Fallback questions
+        function getFallbackQuestions(taskName) {
+            return [
+                {
+                    question: `You have an opportunity to demonstrate ${taskName}. A friend needs help with homework, but you're playing games. What do you do?`,
+                    options: [
+                        "Pause the game immediately and help them understand the material",
+                        "Finish the level first, then help briefly",
+                        "Send them some links but keep playing",
+                        "Tell them to figure it out themselves"
+                    ],
+                    correct: 0,
+                    feedback: `True ${taskName} means putting others first even when it's inconvenient. Your willingness to sacrifice personal enjoyment shows genuine character.`
+                },
+                {
+                    question: `Someone is being excluded from a group activity because they're different. Everyone else is staying silent. How do you respond?`,
+                    options: [
+                        "Speak up against exclusion and invite them to join",
+                        "Feel bad but don't want to make waves",
+                        "Stay neutral to avoid conflict",
+                        "Join the group excluding them"
+                    ],
+                    correct: 0,
+                    feedback: `${taskName} requires courage to stand up for what's right. Speaking up against injustice, even when others are silent, demonstrates true moral strength.`
+                },
+                {
+                    question: `You made a mistake that hurt someone's feelings. Apologizing will be uncomfortable and embarrassing. What do you do?`,
+                    options: [
+                        "Sincerely apologize, take responsibility, and make it right",
+                        "Send a quick text apology but don't discuss it",
+                        "Wait for it to blow over",
+                        "Justify your actions to avoid blame"
+                    ],
+                    correct: 0,
+                    feedback: `${taskName} includes humility and accountability. Taking responsibility for mistakes, even when embarrassing, shows maturity and genuine care for others.`
+                },
+                {
+                    question: `Someone shares good news, but you're having a terrible day yourself. How do you respond to their happiness?`,
+                    options: [
+                        "Genuinely celebrate with them despite your own struggles",
+                        "Give a half-hearted congratulations",
+                        "Make it about your bad day",
+                        "Downplay their achievement"
+                    ],
+                    correct: 0,
+                    feedback: `${taskName} means celebrating others' joy even during personal difficulty. Supporting others' happiness regardless of your own situation shows deep emotional maturity.`
+                },
+                {
+                    question: `You witness someone dropping money without noticing. You could really use that money. What do you do?`,
+                    options: [
+                        "Call out to them immediately and return it",
+                        "Pick it up and think about keeping it",
+                        "Walk away and let someone else deal with it",
+                        "Keep it - finders keepers"
+                    ],
+                    correct: 0,
+                    feedback: `${taskName} is doing the right thing even when no one would know otherwise. Integrity means being honest regardless of personal benefit or loss.`
+                }
+            ];
+        }
+
+        // Display question
+        function displayQuestion() {
+            if (currentQuestionIndex >= taskQuestions.length) {
+                completeTask();
+                return;
+            }
+
+            const question = taskQuestions[currentQuestionIndex];
+            
+            const progress = ((currentQuestionIndex) / taskQuestions.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('taskProgress').textContent = `${currentQuestionIndex}/${taskQuestions.length}`;
+
+            document.getElementById('questionText').textContent = question.question;
+
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = `${String.fromCharCode(65 + index)}) ${option}`;
+                btn.onclick = () => selectOption(index);
+                optionsContainer.appendChild(btn);
+            });
+
+            document.getElementById('feedbackBox').classList.remove('show');
+            console.log('✅ Question', currentQuestionIndex + 1, 'displayed');
+        }
+
+        // Select option
+        function selectOption(selectedIndex) {
+            const question = taskQuestions[currentQuestionIndex];
+            const optionBtns = document.querySelectorAll('.option-btn');
+            
+            optionBtns.forEach(btn => btn.disabled = true);
+
+            optionBtns[selectedIndex].classList.add(
+                selectedIndex === question.correct ? 'correct' : 'wrong'
+            );
+            
+            if (selectedIndex !== question.correct) {
+                optionBtns[question.correct].classList.add('correct');
+            }
+
+            const feedbackBox = document.getElementById('feedbackBox');
+            const feedbackText = document.getElementById('feedbackText');
+            
+            if (selectedIndex === question.correct) {
+                correctAnswers++;
+                feedbackText.innerHTML = `✅ Excellent choice!<br><br>${question.feedback}`;
+            } else {
+                feedbackText.innerHTML = `❌ Not quite.<br><br>${question.feedback}`;
+            }
+            
+            feedbackBox.classList.add('show');
+        }
+
+        // Next question
+        function nextQuestion() {
+            currentQuestionIndex++;
+            displayQuestion();
+        }
+
+        // Complete task
+        async function completeTask() {
+            document.getElementById('questionSection').style.display = 'none';
+            
+            const completionScreen = document.getElementById('completionScreen');
+            completionScreen.classList.add('show');
+
+            const rewardsGrid = document.getElementById('rewardsGrid');
+            rewardsGrid.innerHTML = '';
+            
+            let delay = 0;
+            Object.entries(currentTask.rewards).forEach(([trait, value]) => {
+                setTimeout(() => {
+                    const box = document.createElement('div');
+                    box.className = 'reward-box';
+                    box.innerHTML = `
+                        <div class="reward-trait">${trait.replace(/_/g, ' ').toUpperCase()}</div>
+                        <div class="reward-value">+${value}%</div>
+                    `;
+                    rewardsGrid.appendChild(box);
+                }, delay);
+                delay += 200;
+            });
+
+            try {
+                const response = await fetch(`${API_URL}/task/complete`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        user_id: currentUser.id,
+                        task_id: currentTask.id,
+                        task_name: currentTask.name,
+                        rewards: currentTask.rewards,
+                        score: correctAnswers
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    console.log('✅ Task saved to backend');
+                    
+                    const savedGameState = JSON.parse(localStorage.getItem('gameState') || '{}');
+                    
+                    if (!savedGameState.completedTasks) savedGameState.completedTasks = [];
+                    if (!savedGameState.completedTasks.includes(currentTask.id)) {
+                        savedGameState.completedTasks.push(currentTask.id);
+                    }
+                    
+                    if (!savedGameState.traits) savedGameState.traits = {};
+                    Object.entries(currentTask.rewards).forEach(([trait, value]) => {
+                        savedGameState.traits[trait] = (savedGameState.traits[trait] || 0) + value;
+                    });
+                    
+                    savedGameState.level = Math.floor(savedGameState.completedTasks.length / 3) + 1;
+                    
+                    if (!savedGameState.blockchain) savedGameState.blockchain = [];
+                    if (data.block) savedGameState.blockchain.push(data.block);
+                    
+                    localStorage.setItem('gameState', JSON.stringify(savedGameState));
+                    console.log('✅ Game state updated');
+                }
+            } catch (error) {
+                console.error('❌ Save error:', error);
+            }
+
+            document.getElementById('progressBar').style.width = '100%';
+            document.getElementById('taskProgress').textContent = `${taskQuestions.length}/${taskQuestions.length}`;
+        }
+
+        // Return home
+        function returnHome() {
+            localStorage.removeItem('currentTask');
+            window.location.href = 'home.html';
+        }
+
+        window.addEventListener('DOMContentLoaded', loadTaskData);
+    </script>
+</body>
+</html>

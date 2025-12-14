@@ -1,0 +1,660 @@
+[
+  {
+    "id": "K1",
+    "trait_focus": "Kindness",
+    "question": "You see someone looking sad. What do you do?",
+    "type": "choice",
+    "options": [
+      {
+        "text": "Sit with them and listen",
+        "effects": {
+          "Kindness": 10,
+          "Empathy": 6,
+          "Compassion": 4
+        },
+        "next": "K2"
+      },
+      {
+        "text": "Offer help or advice",
+        "effects": {
+          "Kindness": 8,
+          "Leadership": 4,
+          "Supportiveness": 3
+        },
+        "next": "K2"
+      },
+      {
+        "text": "Ignore and walk away",
+        "effects": {
+          "Kindness": -5,
+          "Independence": 2
+        },
+        "next": "K3"
+      }
+    ]
+  },
+  {
+    "id": "K2",
+    "trait_focus": "Kindness",
+    "question": "How do you feel after helping someone?",
+    "type": "choice",
+    "options": [
+      {
+        "text": "Happy and satisfied",
+        "effects": {
+          "Compassion": 8,
+          "Joy": 5,
+          "Gratitude": 3
+        },
+        "next": "K4"
+      },
+      {
+        "text": "It felt normal",
+        "effects": {
+          "Kindness": 3,
+          "Humility": 2
+        },
+        "next": "K4"
+      },
+      {
+        "text": "It was tiring",
+        "effects": {
+          "Patience": -2,
+          "Self_Care": 3
+        },
+        "next": "K4"
+      }
+    ]
+  },
+  {
+    "id": "K3",
+    "trait_focus": "Kindness",
+    "question": "Someone ignored you earlier. Now they need help.",
+    "type": "choice",
+    "options": [
+      {
+        "text": "Help them anyway",
+        "effects": {
+          "Forgiveness": 10,
+          "Kindness": 6,
+          "Compassion": 5
+        },
+        "next": "K4"
+      },
+      {
+        "text": "Help, but stay distant",
+        "effects": {
+          "Kindness": 4,
+          "Responsibility": 3
+        },
+        "next": "K4"
+      },
+      {
+        "text": "Refuse to help",
+        "effects": {
+          "Kindness": -6,
+          "Self_Esteem": 2
+        },
+        "next": "K4"
+      }
+    ]
+  },
+  {
+    "id": "K4",
+    "trait_focus": "Kindness",
+    "question": "Why do you help others?",
+    "type": "choice",
+    "options": [
+      {
+        "text": "Because it's the right thing",
+        "effects": {
+          "Integrity": 8,
+          "Wisdom": 4,
+          "Purpose": 5
+        },
+        "next": "L1"
+      },
+      {
+        "text": "Because it feels good",
+        "effects": {
+          "Joy": 6,
+          "Positivity": 4
+        },
+        "next": "L1"
+      },
+      {
+        "text": "I expect help in return",
+        "effects": {
+          "Trust": -3,
+          "Practicality": 2
+        },
+        "next": "L1"
+      }
+    ]
+  },
+  {
+    "id": "L1",
+    "trait_focus": "Leadership",
+    "question": "Your team is struggling with a project. What do you do?",
+    "type": "choice",
+    "options": [
+      {
+        "text": "Take charge and give clear directions",
+        "effects": {
+          "Leadership": 10,
+          "Confidence": 6,
+          "Determination": 4
+        },
+        "next": "L2"
+      },
+      {
+        "text": "Ask everyone for their input first",
+        "effects": {
+          "Leadership": 8,
+          "Empathy": 5,
+          "Communication": 6
+        },
+        "next": "L2"
+      },
+      {
+        "text": "Let someone else lead",
+        "effects": {
+          "Humility": 5,
+          "Patience": 3,
+          "Flexibility": 2
+        },
+        "next": "L2"
+      }
+    ]
+  },
+  {
+    "id": "L2",
+    "trait_focus": "Leadership",
+    "question": "Someone disagrees with your plan. How do you react?",
+    "type": "choice",
+    "options": [
+      {
+        "text": "Listen and consider their view",
+        "effects": {
+          "Wisdom": 8,
+          "Flexibility": 6,
+          "Understanding": 5
+        },
+        "next": "L3"
+      },
+      {
+        "text": "Explain why your plan is better",
+        "effects": {
+          "Confidence": 6,
+          "Communication": 4,
+          "Logic": 3
+        },
+        "next": "L3"
+      },
+      {
+        "text": "Get defensive",
+        "effects": {
+          "Passion": 3,
+          "Patience": -4,
+          "Stubbornness": 2
+        },
+        "next": "L3"
+      }
+    ]
+  },
+  {
+    "id": "L3",
+    "trait_focus": "Leadership",
+    "question": "What makes a great leader?",
+    "type": "choice",
+    "options": [
+      {
+        "text": "Vision and strategy",
+        "effects": {
+          "Vision": 8,
+          "Intelligence": 6,
+          "Planning": 5
+        },
+        "next": "C1"
+      },
+      {
+        "text": "Caring for the team",
+        "effects": {
+          "Compassion": 8,
+          "Supportiveness": 6,
+          "Empathy": 5
+        },
+        "next": "C1"
+      },
+      {
+        "text": "Getting results",
+        "effects": {
+          "Determination": 8,
+          "Focus": 6,
+          "Excellence": 5
+        },
+        "next": "C1"
+      }
+    ]
+  },
+  {
+    "id": "C1",
+    "trait_focus": "Creativity",
+    "question": "You need to solve a complex problem. What's your approach?",
+    "type": "choice",
+    "options": [
+      {
+        "text": "Think of unique, creative solutions",
+        "effects": {
+          "Creativity": 10,
+          "Innovation": 8,
+          "Imagination": 6
+        },
+        "next": "C2"
+      },
+      {
+        "text": "Use proven, tested methods",
+        "effects": {
+          "Logic": 8,
+          "Discipline": 5,
+          "Precision": 4
+        },
+        "next": "C2"
+      },
+      {
+        "text": "Brainstorm with others",
+        "effects": {
+          "Collaboration": 8,
+          "Communication": 5,
+          "Openness": 4
+        },
+        "next": "C2"
+      }
+    ]
+  },
+  {
+    "id": "C2",
+    "trait_focus": "Creativity",
+    "question": "What inspires you most?",
+    "type": "choice",
+    "options": [
+      {
+        "text": "Art, music, and beauty",
+        "effects": {
+          "Creativity": 8,
+          "Appreciation": 6,
+          "Passion": 5
+        },
+        "next": "C3"
+      },
+      {
+        "text": "Challenges and puzzles",
+        "effects": {
+          "Critical_Thinking": 8,
+          "Curiosity": 6,
+          "Focus": 5
+        },
+        "next": "C3"
+      },
+      {
+        "text": "Helping others succeed",
+        "effects": {
+          "Compassion": 8,
+          "Motivation": 6,
+          "Purpose": 5
+        },
+        "next": "C3"
+      }
+    ]
+  },
+  {
+    "id": "C3",
+    "trait_focus": "Creativity",
+    "question": "How do you express yourself?",
+    "type": "choice",
+    "options": [
+      {
+        "text": "Through creative projects",
+        "effects": {
+          "Creativity": 8,
+          "Passion": 6,
+          "Authenticity": 5
+        },
+        "next": "E1"
+      },
+      {
+        "text": "Through logical arguments",
+        "effects": {
+          "Logic": 8,
+          "Communication": 6,
+          "Intelligence": 5
+        },
+        "next": "E1"
+      },
+      {
+        "text": "Through actions",
+        "effects": {
+          "Determination": 8,
+          "Courage": 6,
+          "Authenticity": 5
+        },
+        "next": "E1"
+      }
+    ]
+  },
+  {
+    "id": "E1",
+    "trait_focus": "Emotional Intelligence",
+    "question": "When someone is upset with you, what do you do?",
+    "type": "choice",
+    "options": [
+      {
+        "text": "Try to understand their feelings",
+        "effects": {
+          "Empathy": 10,
+          "Emotional_Intelligence": 8,
+          "Understanding": 6
+        },
+        "next": "E2"
+      },
+      {
+        "text": "Apologize and make it right",
+        "effects": {
+          "Responsibility": 8,
+          "Humility": 6,
+          "Integrity": 5
+        },
+        "next": "E2"
+      },
+      {
+        "text": "Give them space to cool down",
+        "effects": {
+          "Wisdom": 6,
+          "Patience": 5,
+          "Respect": 4
+        },
+        "next": "E2"
+      }
+    ]
+  },
+  {
+    "id": "E2",
+    "trait_focus": "Emotional Intelligence",
+    "question": "How do you handle your own stress?",
+    "type": "choice",
+    "options": [
+      {
+        "text": "Talk to someone about it",
+        "effects": {
+          "Communication": 8,
+          "Trust": 6,
+          "Vulnerability": 5
+        },
+        "next": "E3"
+      },
+      {
+        "text": "Take time alone to process",
+        "effects": {
+          "Self_Awareness": 8,
+          "Mindfulness": 6,
+          "Independence": 5
+        },
+        "next": "E3"
+      },
+      {
+        "text": "Stay busy and distract myself",
+        "effects": {
+          "Resilience": 5,
+          "Determination": 4,
+          "Avoidance": -3
+        },
+        "next": "E3"
+      }
+    ]
+  },
+  {
+    "id": "E3",
+    "trait_focus": "Emotional Intelligence",
+    "question": "What do you value most in relationships?",
+    "type": "choice",
+    "options": [
+      {
+        "text": "Trust and honesty",
+        "effects": {
+          "Trust": 10,
+          "Honesty": 8,
+          "Integrity": 6
+        },
+        "next": "W1"
+      },
+      {
+        "text": "Fun and joy together",
+        "effects": {
+          "Joy": 8,
+          "Playfulness": 6,
+          "Positivity": 5
+        },
+        "next": "W1"
+      },
+      {
+        "text": "Deep understanding",
+        "effects": {
+          "Empathy": 10,
+          "Connection": 8,
+          "Depth": 6
+        },
+        "next": "W1"
+      }
+    ]
+  },
+  {
+    "id": "W1",
+    "trait_focus": "Work Ethic",
+    "question": "When facing a difficult task, you:",
+    "type": "choice",
+    "options": [
+      {
+        "text": "Work until it's done perfectly",
+        "effects": {
+          "Perfectionism": 10,
+          "Dedication": 8,
+          "Excellence": 6
+        },
+        "next": "W2"
+      },
+      {
+        "text": "Do your best within time limits",
+        "effects": {
+          "Balance": 8,
+          "Pragmatism": 6,
+          "Efficiency": 5
+        },
+        "next": "W2"
+      },
+      {
+        "text": "Break it into smaller steps",
+        "effects": {
+          "Planning": 8,
+          "Wisdom": 6,
+          "Organization": 5
+        },
+        "next": "W2"
+      }
+    ]
+  },
+  {
+    "id": "W2",
+    "trait_focus": "Work Ethic",
+    "question": "What motivates you to work hard?",
+    "type": "choice",
+    "options": [
+      {
+        "text": "Personal achievement",
+        "effects": {
+          "Ambition": 8,
+          "Self_Drive": 6,
+          "Pride": 5
+        },
+        "next": "W3"
+      },
+      {
+        "text": "Making a difference",
+        "effects": {
+          "Purpose": 10,
+          "Impact": 8,
+          "Meaning": 6
+        },
+        "next": "W3"
+      },
+      {
+        "text": "Recognition from others",
+        "effects": {
+          "Validation": 6,
+          "Social_Connection": 5,
+          "Ambition": 4
+        },
+        "next": "W3"
+      }
+    ]
+  },
+  {
+    "id": "W3",
+    "trait_focus": "Work Ethic",
+    "question": "How do you handle setbacks at work?",
+    "type": "choice",
+    "options": [
+      {
+        "text": "Analyze and adapt my approach",
+        "effects": {
+          "Adaptability": 8,
+          "Critical_Thinking": 6,
+          "Growth_Mindset": 5
+        },
+        "next": "F1"
+      },
+      {
+        "text": "Push harder and persist",
+        "effects": {
+          "Perseverance": 10,
+          "Determination": 8,
+          "Grit": 6
+        },
+        "next": "F1"
+      },
+      {
+        "text": "Seek advice from mentors",
+        "effects": {
+          "Humility": 8,
+          "Learning": 6,
+          "Wisdom": 5
+        },
+        "next": "F1"
+      }
+    ]
+  },
+  {
+    "id": "F1",
+    "trait_focus": "Values",
+    "question": "What matters most to you in life?",
+    "type": "choice",
+    "options": [
+      {
+        "text": "Making a positive impact",
+        "effects": {
+          "Purpose": 10,
+          "Compassion": 8,
+          "Vision": 6
+        },
+        "next": "F2"
+      },
+      {
+        "text": "Personal growth and learning",
+        "effects": {
+          "Curiosity": 10,
+          "Wisdom": 8,
+          "Adaptability": 6
+        },
+        "next": "F2"
+      },
+      {
+        "text": "Achieving my goals",
+        "effects": {
+          "Determination": 10,
+          "Focus": 8,
+          "Excellence": 6
+        },
+        "next": "F2"
+      }
+    ]
+  },
+  {
+    "id": "F2",
+    "trait_focus": "Character",
+    "question": "How do you handle failure?",
+    "type": "choice",
+    "options": [
+      {
+        "text": "Learn from it and keep going",
+        "effects": {
+          "Resilience": 10,
+          "Wisdom": 8,
+          "Optimism": 6
+        },
+        "next": "F3"
+      },
+      {
+        "text": "Analyze what went wrong",
+        "effects": {
+          "Critical_Thinking": 10,
+          "Logic": 8,
+          "Discipline": 6
+        },
+        "next": "F3"
+      },
+      {
+        "text": "Seek support from others",
+        "effects": {
+          "Humility": 10,
+          "Trust": 8,
+          "Connection": 6
+        },
+        "next": "F3"
+      }
+    ]
+  },
+  {
+    "id": "F3",
+    "trait_focus": "Character",
+    "question": "What kind of person do you aspire to be?",
+    "type": "choice",
+    "options": [
+      {
+        "text": "Kind and compassionate",
+        "effects": {
+          "Kindness": 10,
+          "Compassion": 8,
+          "Love": 6
+        },
+        "next": null
+      },
+      {
+        "text": "Strong and resilient",
+        "effects": {
+          "Strength": 10,
+          "Courage": 8,
+          "Determination": 6
+        },
+        "next": null
+      },
+      {
+        "text": "Wise and balanced",
+        "effects": {
+          "Wisdom": 10,
+          "Balance": 8,
+          "Serenity": 6
+        },
+        "next": null
+      }
+    ]
+  }
+]

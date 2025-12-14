@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💤 Profile - AIChain</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Press Start 2P', cursive;
+            background: #87CEEB;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .minecraft-bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(0deg, #76c776 0px, #76c776 16px, #5cb85c 16px, #5cb85c 32px);
+            animation: scroll 20s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes scroll {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 320px; }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            padding: 30px;
+            background: rgba(139, 69, 19, 0.95);
+            border: 4px solid #000;
+            box-shadow: 8px 8px 0 rgba(0,0,0,0.5);
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: #FFD700;
+            text-shadow: 4px 4px 0 #000;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #FFFFFF;
+            font-size: 0.7rem;
+            text-shadow: 2px 2px 0 #000;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 10px 20px;
+            background: #4169E1;
+            border: 3px solid #000;
+            color: white;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.6rem;
+            cursor: pointer;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.5);
+            text-shadow: 2px 2px 0 #000;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: #6495ED;
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .panel {
+            background: rgba(139, 69, 19, 0.95);
+            border: 4px solid #000;
+            box-shadow: 8px 8px 0 rgba(0,0,0,0.5);
+            padding: 25px;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #FFD700;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 0 #000;
+            padding: 10px;
+            background: rgba(0,0,0,0.5);
+            border: 3px solid #000;
+        }
+
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            background: #228B22;
+            border: 4px solid #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            box-shadow: 6px 6px 0 rgba(0,0,0,0.5);
+        }
+
+        .profile-info {
+            background: rgba(0,0,0,0.5);
+            padding: 20px;
+            border: 3px solid #000;
+            margin-bottom: 20px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: white;
+            font-size: 0.6rem;
+            text-shadow: 1px 1px 0 #000;
+        }
+
+        .info-label {
+            color: #FFD700;
+        }
+
+        .edit-btn {
+            width: 100%;
+            padding: 15px;
+            background: #4169E1;
+            border: 3px solid #000;
+            color: white;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.7rem;
+            cursor: pointer;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.5);
+            text-shadow: 2px 2px 0 #000;
+            margin-bottom: 15px;
+        }
+
+        .edit-btn:hover {
+            background: #6495ED;
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+        }
+
+        .wallet-section {
+            background: rgba(0,0,0,0.5);
+            padding: 20px;
+            border: 3px solid #FFD700;
+            margin-bottom: 20px;
+        }
+
+        .wallet-title {
+            color: #FFD700;
+            font-size: 0.7rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 0 #000;
+            text-align: center;
+        }
+
+        .wallet-input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0,0,0,0.5);
+            border: 3px solid #000;
+            color: white;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.55rem;
+            margin-bottom: 15px;
+            outline: none;
+        }
+
+        .wallet-input::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+
+        .wallet-status {
+            padding: 15px;
+            border: 3px solid #000;
+            font-size: 0.6rem;
+            text-align: center;
+            text-shadow: 1px 1px 0 #000;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .wallet-connected {
+            background: rgba(0,255,0,0.3);
+            border-color: #00FF00;
+            color: #00FF00;
+        }
+
+        .wallet-disconnected {
+            background: rgba(255,0,0,0.3);
+            border-color: #FF0000;
+            color: #FF6347;
+        }
+
+        .connect-btn {
+            width: 100%;
+            padding: 15px;
+            background: #FFD700;
+            border: 3px solid #000;
+            color: #000;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.7rem;
+            cursor: pointer;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.5);
+            font-weight: bold;
+        }
+
+        .connect-btn:hover {
+            background: #FFA500;
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background: rgba(0,0,0,0.5);
+            border: 3px solid #000;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.3);
+        }
+
+        .stat-label {
+            font-size: 0.55rem;
+            color: #FFD700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0 #000;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            color: #00FF00;
+            text-shadow: 3px 3px 0 #000;
+        }
+
+        .reward-history {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .reward-history::-webkit-scrollbar { width: 16px; }
+        .reward-history::-webkit-scrollbar-track { 
+            background: #333; 
+            border: 2px solid #000; 
+        }
+        .reward-history::-webkit-scrollbar-thumb { 
+            background: #666; 
+            border: 2px solid #000; 
+        }
+
+        .reward-item {
+            background: rgba(0,0,0,0.7);
+            padding: 15px;
+            margin-bottom: 12px;
+            border: 3px solid #FFD700;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.5);
+        }
+
+        .reward-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            color: #FFD700;
+            font-size: 0.6rem;
+            text-shadow: 2px 2px 0 #000;
+        }
+
+        .reward-task {
+            color: white;
+            font-size: 0.6rem;
+            margin-bottom: 8px;
+            text-shadow: 1px 1px 0 #000;
+        }
+
+        .reward-traits {
+            color: #00FF00;
+            font-size: 0.5rem;
+            text-shadow: 1px 1px 0 #000;
+        }
+
+        .total-rewards {
+            background: rgba(255,215,0,0.2);
+            padding: 20px;
+            border: 3px solid #FFD700;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .total-label {
+            color: #FFD700;
+            font-size: 0.7rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0 #000;
+        }
+
+        .total-value {
+            font-size: 2.5rem;
+            color: #FFD700;
+            text-shadow: 4px 4px 0 #000;
+        }
+
+        .edit-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: rgba(139, 69, 19, 0.98);
+            border: 4px solid #000;
+            box-shadow: 8px 8px 0 rgba(0,0,0,0.5);
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .modal-title {
+            text-align: center;
+            color: #FFD700;
+            font-size: 1rem;
+            margin-bottom: 25px;
+            text-shadow: 3px 3px 0 #000;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            color: #FFD700;
+            font-size: 0.6rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0 #000;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0,0,0,0.5);
+            border: 3px solid #000;
+            color: white;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.65rem;
+            outline: none;
+        }
+
+        .form-input::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 15px;
+            border: 3px solid #000;
+            color: white;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.7rem;
+            cursor: pointer;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.5);
+            text-shadow: 2px 2px 0 #000;
+        }
+
+        .btn-save {
+            background: #228B22;
+        }
+
+        .btn-save:hover {
+            background: #2FAA2F;
+        }
+
+        .btn-cancel {
+            background: #DC143C;
+        }
+
+        .btn-cancel:hover {
+            background: #FF4500;
+        }
+
+        @media (max-width: 768px) {
+            .profile-grid { grid-template-columns: 1fr; }
+            h1 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="minecraft-bg"></div>
+    
+    <div class="container">
+        <div class="header">
+            <a href="home.html" class="back-btn">◀ HOME</a>
+            <h1>💤 MY PROFILE</h1>
+            <p class="subtitle">MANAGE YOUR AICHAIN ACCOUNT</p>
+        </div>
+
+        <div class="profile-grid">
+            <!-- Left Panel - Profile Info -->
+            <div class="panel">
+                <div class="profile-avatar" id="avatar">🧟</div>
+                
+                <div class="profile-info">
+                    <div class="info-row">
+                        <span class="info-label">USERNAME:</span>
+                        <span id="displayUsername">Loading...</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">EMAIL:</span>
+                        <span id="displayEmail">Loading...</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">JOINED:</span>
+                        <span id="displayJoined">Loading...</span>
+                    </div>
+                </div>
+
+                <button class="edit-btn" onclick="openEditModal()">✏️ EDIT PROFILE</button>
+
+                <div class="wallet-section">
+                    <div class="wallet-title">💰 CRYPTO WALLET</div>
+                    
+                    <div id="walletStatus" class="wallet-status">
+                        ⚠️ No wallet connected
+                    </div>
+
+                    <input 
+                        type="text" 
+                        id="walletInput" 
+                        class="wallet-input" 
+                        placeholder="Enter wallet or click Connect..."
+                        readonly
+                    >
+                    
+                    <button class="connect-btn" id="connectBtn" onclick="redirectToCrypto()">
+                        🔗 CONNECT WALLET
+                    </button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-label">⭐ LEVEL</div>
+                        <div class="stat-value" id="profileLevel">1</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">✅ TASKS</div>
+                        <div class="stat-value" id="profileTasks">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">💎 TRAITS</div>
+                        <div class="stat-value" id="profileTraits">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">⛓ BLOCKS</div>
+                        <div class="stat-value" id="profileBlocks">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Rewards -->
+            <div class="panel">
+                <div class="section-title">🏆 REWARD HISTORY</div>
+                
+                <div class="total-rewards">
+                    <div class="total-label">TOTAL REWARDS EARNED</div>
+                    <div class="total-value" id="totalRewards">0</div>
+                </div>
+
+                <div class="reward-history" id="rewardHistory">
+                    <div style="text-align: center; color: #FFD700; font-size: 0.6rem; padding: 20px;">
+                        Loading reward history...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="editModal" class="edit-modal">
+        <div class="modal-content">
+            <div class="modal-title">✏️ EDIT PROFILE</div>
+            
+            <div class="form-group">
+                <label class="form-label">📧 EMAIL</label>
+                <input type="email" id="editEmail" class="form-input" placeholder="your@email.com">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">🔒 NEW PASSWORD (optional)</label>
+                <input type="password" id="editPassword" class="form-input" placeholder="Leave blank to keep current">
+            </div>
+            
+            <div class="modal-buttons">
+                <button class="modal-btn btn-cancel" onclick="closeEditModal()">❌ CANCEL</button>
+                <button class="modal-btn btn-save" onclick="saveProfile()">💾 SAVE</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3001/api';
+        let currentUser = null;
+        let userWallet = null;
+
+        window.onload = async function() {
+            // Get user from sessionStorage (not localStorage)
+            const userData = sessionStorage.getItem('currentUser');
+            if (!userData) {
+                alert('❌ Please login first!');
+                window.location.href = 'home.html';
+                return;
+            }
+            
+            try {
+                currentUser = JSON.parse(userData);
+                console.log('✅ User loaded:', currentUser);
+                await loadProfileData();
+            } catch (error) {
+                console.error('❌ Error parsing user data:', error);
+                alert('❌ Session error! Please login again.');
+                window.location.href = 'home.html';
+            }
+        };
+
+        async function loadProfileData() {
+            try {
+                console.log('📥 Loading profile for user:', currentUser.id);
+                
+                const response = await fetch(`${API_URL}/user/${currentUser.id}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Display user info
+                    document.getElementById('displayUsername').textContent = currentUser.username || 'Unknown';
+                    document.getElementById('displayEmail').textContent = data.user.email || 'Not set';
+                    
+                    const joinDate = new Date(currentUser.created_at || Date.now()).toLocaleDateString('en-US', {
+                        year: 'numeric',
+                        month: 'short',
+                        day: 'numeric'
+                    });
+                    document.getElementById('displayJoined').textContent = joinDate;
+                    
+                    // Load wallet
+                    userWallet = data.user.wallet_address;
+                    if (userWallet) {
+                        document.getElementById('walletInput').value = userWallet;
+                        showWalletConnected();
+                    } else {
+                        showWalletDisconnected();
+                    }
+                    
+                    // Stats
+                    const completedTasks = data.blockchain.filter(b => b.data.type === 'TASK_COMPLETED').length;
+                    const level = Math.floor(completedTasks / 3) + 1;
+                    
+                    document.getElementById('profileLevel').textContent = level;
+                    document.getElementById('profileTasks').textContent = completedTasks;
+                    document.getElementById('profileTraits').textContent = data.traits.length;
+                    document.getElementById('profileBlocks').textContent = data.blockchain.length;
+                    
+                    // Reward history
+                    renderRewardHistory(data.blockchain);
+                    
+                    console.log('✅ Profile loaded successfully');
+                } else {
+                    console.error('❌ Failed to load profile:', data.message);
+                    alert('Failed to load profile data');
+                }
+            } catch (error) {
+                console.error('❌ Error loading profile:', error);
+                alert('Connection error! Please check if server is running.');
+            }
+        }
+
+        function renderRewardHistory(blockchain) {
+            const container = document.getElementById('rewardHistory');
+            container.innerHTML = '';
+            
+            const taskBlocks = blockchain.filter(b => b.data.type === 'TASK_COMPLETED').reverse();
+            
+            if (taskBlocks.length === 0) {
+                container.innerHTML = '<div style="text-align: center; color: #FFD700; font-size: 0.6rem; padding: 20px; line-height: 2;">No rewards yet.<br><br>Complete tasks to earn rewards!</div>';
+                document.getElementById('totalRewards').textContent = '0';
+                return;
+            }
+            
+            let totalRewardPoints = 0;
+            
+            taskBlocks.forEach((block, index) => {
+                const rewards = block.data.rewards;
+                const rewardPoints = Object.values(rewards).reduce((a, b) => a + b, 0);
+                totalRewardPoints += rewardPoints;
+                
+                const date = new Date(block.timestamp).toLocaleDateString();
+                const time = new Date(block.timestamp).toLocaleTimeString();
+                
+                const div = document.createElement('div');
+                div.className = 'reward-item';
+                
+                const rewardsText = Object.entries(rewards)
+                    .map(([trait, value]) => `${trait.replace(/_/g, ' ')} +${value}`)
+                    .join(', ');
+                
+                div.innerHTML = `
+                    <div class="reward-header">
+                        <span>#${taskBlocks.length - index}</span>
+                        <span>${date}</span>
+                    </div>
+                    <div class="reward-task">🎯 ${block.data.task}</div>
+                    <div class="reward-traits">🏆 ${rewardsText} (Total: +${rewardPoints})</div>
+                `;
+                container.appendChild(div);
+            });
+            
+            document.getElementById('totalRewards').textContent = totalRewardPoints;
+        }
+
+        function redirectToCrypto() {
+            // Save current user to localStorage for crypto page
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            
+            // Redirect to crypto.html
+            window.location.href = 'crypto.html';
+        }
+
+        function showWalletConnected() {
+            const status = document.getElementById('walletStatus');
+            const btn = document.getElementById('connectBtn');
+            
+            status.style.display = 'block';
+            status.className = 'wallet-status wallet-connected';
+            status.textContent = '✅ Wallet Connected!';
+            
+            btn.textContent = '🔄 CHANGE WALLET';
+            btn.style.background = '#4169E1';
+        }
+
+        function showWalletDisconnected() {
+            const status = document.getElementById('walletStatus');
+            const btn = document.getElementById('connectBtn');
+            
+            status.style.display = 'block';
+            status.className = 'wallet-status wallet-disconnected';
+            status.textContent = '⚠️ No wallet connected';
+            
+            btn.textContent = '🔗 CONNECT WALLET';
+            btn.style.background = '#FFD700';
+        }
+
+        function openEditModal() {
+            document.getElementById('editEmail').value = currentUser.email || '';
+            document.getElementById('editPassword').value = '';
+            document.getElementById('editModal').style.display = 'flex';
+        }
+
+        function closeEditModal() {
+            document.getElementById('editModal').style.display = 'none';
+        }
+
+        async function saveProfile() {
+            const email = document.getElementById('editEmail').value.trim();
+            const password = document.getElementById('editPassword').value;
+            
+            if (!email) {
+                alert('❌ Email is required!');
+                return;
+            }
+            
+            try {
+                const updateData = {
+                    user_id: currentUser.id,
+                    email: email
+                };
+                
+                if (password) {
+                    updateData.password = password;
+                }
+                
+                const response = await fetch(`${API_URL}/user/update`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(updateData)
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    currentUser.email = email;
+                    sessionStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    
+                    document.getElementById('displayEmail').textContent = email;
+                    closeEditModal();
+                    
+                    alert('✅ Profile updated successfully!');
+                } else {
+                    alert('❌ Failed to update profile. Please try again!');
+                }
+            } catch (error) {
+                console.error('Error updating profile:', error);
+                alert('❌ Connection error. Please try again!');
+            }
+        }
+    </script>
+</body>
+</html>
